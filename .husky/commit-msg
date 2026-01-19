@@ -1,0 +1,13 @@
+#!/bin/sh
+
+# Commit message hook: Enforce Conventional Commits standard
+# Validates commit messages using commitlint
+
+set -e  # Exit on any error
+
+echo "🔍 Validating commit message..."
+
+# Run commitlint on the commit message
+npx --no -- commitlint --edit "$1"
+
+echo "✅ Commit message is valid!"

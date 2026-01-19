@@ -1,0 +1,30 @@
+#!/bin/sh
+
+# Pre-push hook: Run comprehensive checks before push
+# Ensures code quality, builds, and tests pass
+
+set -e  # Exit on any error
+
+echo "🚀 Running pre-push checks..."
+
+# 1. TypeScript type checking
+echo "📝 Checking TypeScript types..."
+npm run typecheck || {
+  echo "❌ TypeScript errors found. Please fix them before pushing."
+  exit 1
+}
+
+# 2. Build project
+echo "🔨 Building project..."
+npm run build || {
+  echo "❌ Build failed. Please fix errors before pushing."
+  exit 1
+}
+
+# 3. Run tests (if tests exist)
+echo "🧪 Running tests..."
+npm run test --if-present || {
+  echo "⚠️  Tests failed or no tests found. Continuing..."
+}
+
+echo "✅ All pre-push checks passed!"

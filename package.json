@@ -1,0 +1,41 @@
+{
+  "name": "mcp-server-course",
+  "version": "1.0.0",
+  "description": "Comprehensive training course on building MCP servers",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx watch",
+    "test": "jest",
+    "typecheck": "tsc --noEmit",
+    "example:hello": "tsx examples/hello-world/server.ts",
+    "example:filesystem": "tsx examples/file-system-server/server.ts",
+    "example:api": "tsx examples/api-integration/server.ts",
+    "prepare": "husky install"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "training",
+    "course",
+    "tutorial"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "lru-cache": "^10.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.0",
+    "@types/jest": "^29.5.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.0",
+    "@commitlint/cli": "^18.0.0",
+    "@commitlint/config-conventional": "^18.0.0",
+    "husky": "^8.0.3"
+  }
+}

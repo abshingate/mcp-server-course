@@ -1,0 +1,24 @@
+#!/bin/sh
+
+# Pre-commit hook: Run checks before commit
+# Ensures code quality and type safety
+
+set -e  # Exit on any error
+
+echo "🔍 Running pre-commit checks..."
+
+# 1. TypeScript type checking
+echo "📝 Checking TypeScript types..."
+npm run typecheck || {
+  echo "❌ TypeScript errors found. Please fix them before committing."
+  exit 1
+}
+
+# 2. Build check (ensures code compiles)
+echo "🔨 Building project..."
+npm run build || {
+  echo "❌ Build failed. Please fix errors before committing."
+  exit 1
+}
+
+echo "✅ Pre-commit checks passed!"
